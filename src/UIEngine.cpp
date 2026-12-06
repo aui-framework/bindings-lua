@@ -182,6 +182,17 @@ UIEngine::UIEngine(AViewContainer& surface):
             }
             return 0;
         })
+        .staticFunction("isVsyncSupported", [] -> bool {
+            auto window = currentWindow();
+            return window && window->isVsyncSupported();
+        })
+        .staticFunction("isVsyncEnabled", [] -> bool {
+            auto window = currentWindow();
+            return window && window->isVsyncEnabled();
+        })
+        .staticFunction("setVsyncEnabled", [](bool enabled) {
+            AUI_NULLSAFE(currentWindow())->setVsyncEnabled(enabled);
+        })
         .staticFunction("close", []() {
             AUI_NULLSAFE(currentWindow())->close();
         });
