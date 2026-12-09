@@ -29,6 +29,7 @@
 #include "View/MyText.h"
 #include "View/MySlider.h"
 #include "View/MyScrollArea.h"
+#include "View/MyRedrawBoundary.h"
 #include "View/MyProgressBar.h"
 #include "View/MyPageView.h"
 #include "View/MyTabView.h"
@@ -372,6 +373,13 @@ UIEngine::UIEngine(AViewContainer& surface):
             .method("scroll", [](const _<MyScrollArea>& area, glm::ivec2 delta) { area->scroll(delta); })
             .method("setScroll", [](const _<MyScrollArea>& area, glm::ivec2 abs) { area->setScroll(abs); })
             .ctor<_<AView>>(&setScrollAreaLuaChildren);
+
+    expose.view<MyRedrawBoundary>("RedrawBoundary")
+            .ctor<_<AView>>([](const _<AView>& self, const _<AView>& content) {
+                if (content) {
+                    UIEngine::addChild(self, content);
+                }
+            });
 
     expose.view<MyDrawableView>("Drawable")
             .builder<&MyDrawableView::animationFinished>("animationFinished")
